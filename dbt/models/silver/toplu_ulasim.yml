@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: toplu_ulasim
+    columns:
+      - name: line_name
+        data_tests:
+          - not_null
+      - name: road_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OTOYOL', 'RAYLI', 'DENİZ']
+      - name: town
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+unit_tests:
+  - name: tekrar_gelen_gun_ikiye_bolunur
+    model: toplu_ulasim
+    given:
+      - input: source('bronze', 'toplu_ulasim')
+        rows:
+          - {transition_date: 2024-01-09, line_name: '34', number_of_passage: 100, number_of_passenger: 80}
+          - {transition_date: 2024-01-10, line_name: '34', number_of_passage: 120, number_of_passenger: 90}
+          - {transition_date: 2024-01-10, line_name: '34', number_of_passage: 120, number_of_passenger: 90}
+    expect:
+      rows:
+        - {transition_date: 2024-01-09, line_name: '34', number_of_passage: 100, number_of_passenger: 80}
+        - {transition_date: 2024-01-10, line_name: '34', number_of_passage: 120, number_of_passenger: 90}

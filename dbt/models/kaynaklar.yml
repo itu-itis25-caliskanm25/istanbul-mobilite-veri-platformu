@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  # Bronze tabloları: dosyalar hiç değiştirilmeden yüklendi. _yukleme_zamani satırın yüklendiği an.
+  - name: bronze
+    database: lake
+    schema: bronze
+    tables:
+      - name: toplu_ulasim
+      - name: trafik
+
+  # Trafik API'sinin her gece kaydedilen yanıtları: veri/api klasöründeki JSON dosyaları.
+  - name: api
+    tables:
+      - name: trafik_yanitlari
+        config:
+          external_location: "read_json('../veri/api/trafik_*_subat/*.json', filename = true)"
+
+      # Aynı dosyaların listesi: read_blob her dosyanın klasöre geldiği anı last_modified kolonunda verir.
+      - name: trafik_dosyalari
+        config:
+          external_location: "read_blob('../veri/api/trafik_*_subat/*.json')"
+          # Kaynak tazeliği: eşikler veri sözleşmesinden (oturumlar/05/veri_sozlesmesi.yml).
+          loaded_at_field: last_modified
+          freshness:
+            warn_after: {count: 1, period: day}
+            error_after: {count: 7, period: day}

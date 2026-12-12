@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_hat
+    columns:
+      - name: hat
+        data_tests:
+          - unique
+          - not_null
+      - name: yol_turu
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OTOYOL', 'RAYLI', 'DENİZ']
+
+  - name: fact_hat_gunluk
+    # Model sözleşmesi: tablonun kolonları ve tipleri aşağıdakilerle aynı olmazsa dbt modeli kurmaz.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: gun
+        data_type: date
+        constraints:
+          - type: not_null
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_tarih')
+                field: gun
+      - name: hat
+        data_type: varchar
+        constraints:
+          - type: not_null
+        # Uygulama 3, rapor ekibinin şikayeti: hat boyutunda olmayan hat. Bu kusuru yakalayan testi buraya yazın
+      - name: yolculuk
+        data_type: bigint
+      - name: yolcu
+        data_type: bigint

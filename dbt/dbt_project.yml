@@ -1,0 +1,27 @@
+# İstanbul Mobilite Veri Platformu | dbt projesi
+# Modeller bronze tablolarından ve API yanıtlarından silver ve gold tablolarını kurar. Tablolar lab kataloğunda (lake) durur.
+# Bağlantı bilgisi bu klasörde değil, ~/.dbt/profiles.yml dosyasındadır. Dosyayı oturumlar/05/hazirlik.sh yazar.
+name: mobilite
+version: "1.0.0"
+config-version: 2
+profile: lab
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+# Trafik API'sinin hangi gecesine kadar gelen yanıtların okunacağı. Komut satırında --vars ile değişir.
+vars:
+  gece: "2024-02-04T01-10"
+
+models:
+  mobilite:
+    +database: lake
+    +materialized: table
+    silver:
+      +schema: silver
+    gold:
+      +schema: gold

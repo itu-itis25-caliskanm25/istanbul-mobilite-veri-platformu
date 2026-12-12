@@ -1,0 +1,47 @@
+# Veri sözleşmesi: saatlik trafik ölçümleri
+# Tabloyu üreten ekip ile kullanan ekip arasındaki yazılı anlaşma. Her madde ya bir dbt kontrolüyle sınanır ya da bir
+# süreci tarif eder; kontrolün adı maddenin üstündeki yorumda yazılı. Gerçek projelerde sözleşmeler çoğunlukla Open Data Contract Standard (ODCS)
+# biçiminde yazılır. Bu dosya aynı maddeleri sade bir biçimde, Türkçe adlarla taşır.
+
+sozlesme: trafik_olcumleri
+surum: 1.0.0
+tablo: lake.silver.trafik_api
+uretici: Alım katmanı. Her gece 01:10'da trafik API'sinden önceki günün ölçümlerini çeker.
+tuketici: Trafik yoğunluğu raporları ve yoğunluk alarmları
+
+# Şema: kolonlar, tipleri ve boş olamayan kolonlar. Sınayan: dbt model sözleşmesi (contract); bu tabloda henüz yok.
+sema:
+  - {kolon: DATE_TIME, tip: timestamp, bos_olamaz: true, aciklama: Ölçümün saati}
+  - {kolon: GEOHASH, tip: varchar, bos_olamaz: true, aciklama: Sensörün 6 karakterlik konum kodu}
+  - {kolon: LATITUDE, tip: double, aciklama: Enlem}
+  - {kolon: LONGITUDE, tip: double, aciklama: Boylam}
+  - {kolon: MINIMUM_SPEED, tip: bigint, aciklama: Saatin en düşük hızı (km/s)}
+  - {kolon: MAXIMUM_SPEED, tip: bigint, aciklama: Saatin en yüksek hızı (km/s)}
+  - {kolon: AVERAGE_SPEED, tip: bigint, aciklama: Saatin ortalama hızı (km/s)}
+  - {kolon: NUMBER_OF_VEHICLES, tip: bigint, aciklama: Saatte geçen araç sayısı}
+  - {kolon: _kaynak_dosya, tip: varchar, aciklama: Satırın geldiği yanıt dosyası}
+  - {kolon: _cekim_zamani, tip: timestamp, aciklama: Yanıtın çekildiği an}
+
+# Anahtar: bir ölçümü bu iki kolon birlikte tanımlar. Sınayan: unique testi (models/silver/trafik_api.yml)
+anahtar: [DATE_TIME, GEOHASH]
+
+# Kalite. Sınayan: tests/hiz_200_ustu.sql
+kalite:
+  - kural: Azami hız saatte 200 km'yi geçmez.
+    ihlalde: uyarı
+
+# Hacim: her ölçüm saatindeki kayıt sayısı. Sınayan: tests/trafik_saatlik_hacim.sql
+hacim:
+  en_az: 2200
+  en_cok: 2500
+  ihlalde: uyarı. Bir günün son saatleri ertesi gecenin çekimiyle tamamlanır.
+
+# Tazelik: en yeni yanıt dosyasının klasöre geldiği an. Sınayan: dbt-core source freshness (api.trafik_dosyalari)
+tazelik:
+  uyari: 1 gün
+  hata: 7 gün
+
+# Değişiklik: tabloyu kullananları bozan değişiklik yeni bir sürümle ve önceden duyurularak yapılır.
+degisiklik:
+  kirici: Kolon silmek, kolonun adını ya da tipini değiştirmek. Yeni sürüm (2.0.0) ve iki hafta önceden duyuru.
+  kirici_olmayan: Yeni kolon eklemek. Sürümün ortadaki hanesi artar (1.1.0).

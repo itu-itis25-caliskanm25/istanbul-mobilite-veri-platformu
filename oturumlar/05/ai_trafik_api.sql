@@ -1,0 +1,2 @@
+-- Blok 2 AI gösterimi: AI asistanının yazdığı artımlı modelin tamamı bu satırların altına yapıştırılır.
+-- Model trafik_api ile aynı API yanıtlarını okur. Test: bash oturumlar/05/b2_ai_testi.sh

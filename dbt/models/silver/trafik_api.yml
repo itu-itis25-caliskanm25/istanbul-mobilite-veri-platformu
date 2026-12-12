@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: trafik_api
+    # Aynı ölçüm iki kez sayılmasın. Bir ölçümü DATE_TIME ve GEOHASH birlikte tanımlar; ikisinin birleşimi tekil olmalı.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "DATE_TIME || '-' || GEOHASH"

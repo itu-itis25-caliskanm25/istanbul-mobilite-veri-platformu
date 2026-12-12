@@ -1,0 +1,7 @@
+# Statik analiz örneği. dbt v2 ile çalışır (dbt komutu); veritabanına bağlanmadan derlenir.
+# dbt klasöründe: dbt compile --static-analysis strict --project-dir ../oturumlar/05/statik
+name: statik
+version: "1.0.0"
+profile: statik
+model-paths: ["models"]
+seed-paths: ["seeds"]
