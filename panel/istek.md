@@ -2,9 +2,9 @@
 
 ## Bulgum
 
-① Panelde baktığım sayfanın adresi:
-② Orada gördüğüm şey:
-③ Nedeni (tahminse "tahmin" yazdım, doğruladıysam kaynağını yazdım):
+① Panelde baktığım sayfanın adresi: https://ominous-space-zebra-4jpw655q6q5pcj5jr-8000.app.github.dev/kesfet.html#hat-M2:Seyrantepe
+② Orada gördüğüm şey: 1 Ocak ile 31 Mart arası gün gün geçişleri gösteren bar graphta 15, 18, 25, 29 Ocak; 6, 10, 15, 26, 29 Şubat ve 8 Mart günleri diğer tüm günlerden yaklaşık iki kat geçiş yapılmış M2 Yenikapı-Hacıosman hattındaki Seyrantepe istasyonunda. Bunun yanı sıra olağan bir günün ortalamasını gösteren grafikte çoğu istasyonlardaki gibi hafta içi saat 08.00 - 09.00 arası ile 17.00 - 18.00 civarı arası geçiş artışlarının yanı sıra diğer hiçbir istasyonda olmayan Seyrantepe istasyonu için hafta içleri saat 22.00 - 23.00 arası en fazla geçiş oluyor, ortalama hafta içi değer olarak 1880 geçiş olduğu o saat aralığında gözlemledim. Ortalama hafta içi Seyrantepe istasyonundan 15 bin geçiş günlük olduğunu düşünürsek, 22.00 - 23.00 arası hafta içi ortalama gün geçişlerin yaklaşık yüzde 13'ü sadece bu saatte gerçekleşiyor.
+③ Nedeni (tahminse "tahmin" yazdım, doğruladıysam kaynağını yazdım): Seyrantepe istasyonunun gece 22.00–23.00 saatlerinde yoğunlaşması, istasyonun yakınındaki etkinlik ve organizasyon alanlarıyla ilişkili olabilir. Özellikle stadyumda düzenlenen futbol maçları ve konserler, bu saatlerde yolcu talebini artırabilecek etkenlerdir. Ancak elimizdeki ulaşım verileri tek başına bu yoğunluğun nedenini kesin olarak kanıtlamamaktadır. Bu nedenle etkinlik takvimi ve maç günleriyle karşılaştırma yapılması gerekir. "tahmin"
 
 Adresin sonu neye baktığımı söyler: #hat-M2 M2 hattı, #hat-M2:Taksim M2'nin Taksim istasyonu, #kopru-1 köprüler listesindeki ilk köprü. Adresteki %C5%9F gibi parçalar kodlanmış Türkçe harflerdir.
 

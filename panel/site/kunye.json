@@ -1,8 +1,8 @@
 {
   "ad": "Metehan Çalışkan",
-  "unvan": "",
-  "linkedin": "",
+  "unvan": "Bilgisayar Mühendisliği Öğrencisi",
+  "linkedin": "https://www.linkedin.com/in/metehan-%C3%A7al%C4%B1%C5%9Fkan/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BprdTDnv%2BTgyzZUYrrDg6ZA%3D%3D",
   "github": "https://github.com/itu-itis25-caliskanm25/istanbul-mobilite-veri-platformu",
-  "hata": "",
-  "karar": ""
+  "hata": "En çok uğraştıran sorun, farklı kaynaklardan gelen ulaşım verilerini doğru şekilde birleştirip tutarlı hâle getirmekti. Veri modellerini düzelterek, otomatik testler ekleyerek ve hatalı veri akışlarını kontrol ederek bu sorunu çözdüm.",
+  "karar": "Ulaşım verilerini yalnızca toplam değerlerle sunmak yerine hat, istasyon ve saat bazında incelemeye karar verdim. Böylece yolculuk yoğunluklarının hangi bölgelerde ve zamanlarda arttığını kolay bir biçimde gözlemlemeye yardımcı olmayı amaçladım."
 }
