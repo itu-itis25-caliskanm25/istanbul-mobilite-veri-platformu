@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: yolculuk_gunluk
+    description: "Günlük yolculuk: her gün ve ulaşım türü için bir satır. Panel bu tabloyu okur."
+    config:
+      # Ortam ayrımı: hedef dev ise tablo dev_gold'a, değilse gold'a yazılır. Panel yalnızca gold'u okur.
+      schema: "{{ 'dev_gold' if target.name == 'dev' else 'gold' }}"
+    columns:
+      - name: gun
+        data_tests: [not_null]
+      - name: tur
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['Raylı', 'Karayolu', 'Deniz']}
+      - name: yolculuk
+        data_tests: [not_null]

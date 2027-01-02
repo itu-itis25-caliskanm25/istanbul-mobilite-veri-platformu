@@ -1,0 +1,45 @@
+# Yayın hattı: depoya her gönderimde önce denetim çalışır; denetim geçerse panel yayına çıkar.
+name: Yayın
+
+on:
+  push:
+    branches: [main]          # main dalına her git push'ta
+  workflow_dispatch:          # Actions sayfasındaki düğmeyle, elle
+
+permissions:                  # hattın yetkileri: depoyu okur, GitHub Pages'e yazar
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:                  # arka arkaya iki gönderimde ikincisi birincinin bitmesini bekler
+  group: yayin
+
+jobs:
+  denetim:
+    runs-on: ubuntu-latest    # GitHub'ın geçici makinesi; iş bitince silinir
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v7
+      - name: Python'ı kur
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: dbt ve DuckDB'yi kur
+        run: pip install --quiet -r panel/gereksinimler.txt
+      - name: Denetim
+        run: bash panel/denetle.sh
+      - name: Panel dosyalarını yayın işine ver
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: panel/site
+
+  yayin:
+    needs: denetim            # denetim geçmezse bu iş hiç başlamaz
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Paneli yayımla
+        id: pages
+        uses: actions/deploy-pages@v5

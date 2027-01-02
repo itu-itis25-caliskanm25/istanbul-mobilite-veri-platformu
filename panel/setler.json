@@ -1,0 +1,53 @@
+{
+  "hatlarin_saatlik_yolculugu": {
+    "baslik": "Hatların Saatlik Yolculuğu",
+    "aciklama": "Her hattın her gününde ve her saatinde kaç yolculuk yapıldığı. Paneldeki yolculuk sayılarının kaynağı.",
+    "donem": "Ocak-Mart 2024", "tablo": "gold.hat_saatlik",
+    "kolonlar": {"hat": ["Hat", "Hattın kodu"], "gun": ["Tarih", "Yolculuğun günü"], "saat": ["Saat", "Günün saati: 8, 08.00 ile 08.59 arası demek"],
+                 "yolculuk": ["Yolculuk", "Kartın turnikede ya da araçta okutulma sayısı"]}
+  },
+  "hatlarin_gunluk_yolculugu": {
+    "baslik": "Hatların Günlük Yolculuğu",
+    "aciklama": "Her hattın gün gün toplam yolculuğu, güzergahı ve türüyle birlikte.",
+    "donem": "Ocak-Mart 2024", "tablo": "gold.hat_saatlik, gold.hatlar",
+    "kolonlar": {"hat": ["Hat", "Hattın kodu"], "guzergah": ["Güzergah", "Hattın iki ucu"], "tur": ["Tür", "Metro, tramvay, otobüs, vapur gibi"],
+                 "gun": ["Tarih", "Yolculuğun günü"], "yolculuk": ["Yolculuk", "O gün hatta yapılan toplam yolculuk"]}
+  },
+  "istasyonlarin_saatlik_yolculugu": {
+    "baslik": "Raylı Sistem İstasyonlarının Saatlik Yolculuğu",
+    "aciklama": "Metro, tramvay ve Marmaray istasyonlarında her gün ve her saat turnikeden kaç kez geçildiği.",
+    "donem": "Ocak-Mart 2024", "tablo": "gold.istasyon_saatlik",
+    "kolonlar": {"hat": ["Hat", "İstasyonun bulunduğu hat"], "istasyon": ["İstasyon", "İstasyonun bütün girişleri birlikte"], "gun": ["Tarih", "Yolculuğun günü"],
+                 "saat": ["Saat", "Günün saati"], "yolculuk": ["Yolculuk", "Turnikeden geçiş sayısı"]}
+  },
+  "koprulerin_saatlik_trafigi": {
+    "baslik": "Köprülerin Saatlik Trafiği",
+    "aciklama": "Beş köprünün çevresinde ölçülen araç sayısı ve ortalama hız, 2024 boyunca saat saat.",
+    "donem": "Ocak-Aralık 2024", "tablo": "gold.kopru_saatlik",
+    "kolonlar": {"kopru": ["Köprü", "Köprünün adı"], "gun": ["Tarih", "Ölçümün günü"], "saat": ["Saat", "Günün saati"],
+                 "arac": ["Araç", "Köprü çevresindeki ölçüm noktalarında o saatte ölçülen ortalama araç sayısı"], "hiz": ["Hız (km/sa)", "Ortalama hız"]}
+  },
+  "trafik_haritasi_noktalari": {
+    "baslik": "Trafik Haritasının Noktaları",
+    "aciklama": "Haritadaki her noktanın olağan bir gündeki araç sayısı ve hızı: hafta içi ve hafta sonu, saat saat.",
+    "donem": "Ocak-Aralık 2024", "tablo": "gold.trafik_noktalari",
+    "kolonlar": {"nokta": ["Nokta", "Noktanın coğrafi kodu (geohash)"], "enlem": ["Enlem", "Kuzey-güney konumu"], "boylam": ["Boylam", "Doğu-batı konumu"],
+                 "gun_turu": ["Gün türü", "Hafta içi ya da hafta sonu"], "saat": ["Saat", "Günün saati"], "arac": ["Araç", "O saatte ölçülen araç sayısının yıl içindeki ortanca değeri"],
+                 "hiz": ["Hız (km/sa)", "Ortalama hızın yıl içindeki ortanca değeri"]}
+  },
+  "hatlar": {
+    "baslik": "Hat Listesi",
+    "aciklama": "Verideki bütün hatlar: kodu, güzergahı, türü ve üç aylık toplam yolculuğu.",
+    "donem": "Ocak-Mart 2024", "tablo": "gold.hatlar",
+    "kolonlar": {"hat": ["Kod", "Kaynaktaki hat kodu"], "ad": ["Ad", "Hattın bilinen adı"], "guzergah": ["Güzergah", "Hattın iki ucu"], "tur": ["Ulaşım", "Raylı sistem, otobüs ve metrobüs ya da deniz"],
+                 "alt_tur": ["Tür", "Metro, tramvay, otobüs, vapur gibi"], "ilk_gun": ["İlk gün", "Hattın veride göründüğü ilk gün"], "son_gun": ["Son gün", "Hattın veride göründüğü son gün"],
+                 "yolculuk": ["Yolculuk", "Üç aylık toplam"]}
+  },
+  "takvim": {
+    "baslik": "Takvim",
+    "aciklama": "2024'ün günleri: hafta içi, hafta sonu, resmi tatiller, yarıyıl tatili ve Ramazan.",
+    "donem": "Ocak-Aralık 2024", "tablo": "gold.gunler",
+    "kolonlar": {"gun": ["Tarih", "Gün"], "gun_adi": ["Gün adı", "Haftanın günü"], "gun_turu": ["Gün türü", "Hafta içi, cumartesi ya da pazar"], "ozel_gun": ["Özel gün", "Tatil ya da özel dönemin adı"],
+                 "resmi_tatil": ["Resmi tatil", "Resmi tatil mi?"]}
+  }
+}

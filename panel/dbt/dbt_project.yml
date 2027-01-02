@@ -1,0 +1,19 @@
+# Panel | dbt projesi: herkese açık panelin okuduğu gold tabloları ve onları besleyen silver.gecisler.
+# Bağlantı bilgisi ~/.dbt/profiles.yml dosyasındadır. Çalıştırma, depo kökünde: dbt-core build --project-dir panel/dbt
+name: panel
+version: "1.0.0"
+config-version: 2
+profile: lab
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  panel:
+    +database: lake
+    +schema: gold
+    +materialized: table

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nasıl Yapıldı | İstanbul Mobilite Veri Platformu</title>
+  <meta name="description" content="71 milyon satırlık ham kayıt bir panele nasıl dönüştü: dört adım, mimari, araçlar, denetimler, kararlar ve kod.">
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script src="nasil.js" defer></script>
+  <style>
+    .bas { padding-top: 40px; }
+    .bas [data-kunye] { margin-top: 14px; }
+    .atla { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; font-weight: 600; }
+    .olcek { border-block: 1px solid var(--cizgi); margin-top: 32px; }
+    .olcek dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 32px; margin: 0 auto; padding-block: 22px; }
+    .olcek dt { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+    .olcek dd { margin: 2px 0 0; color: var(--soluk); font-size: .97rem; line-height: 1.4; }
+    .ikili > div:first-child > p { max-width: 52ch; }
+
+    .olcum { display: grid; gap: 18px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .olcum div { display: flex; justify-content: space-between; gap: 16px; }
+    .olcum b { font-variant-numeric: tabular-nums; }
+    .olcum i { display: block; height: 30px; min-width: 4px; margin-top: 6px; border-radius: 0 7px 7px 0; background: var(--rayli); }
+    .donusum { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    .donusum th { text-align: left; padding: 0 12px 10px 0; color: var(--soluk); font-weight: 600; font-size: .92rem; }
+    .donusum td { border-top: 1px solid var(--cizgi); padding: 14px 16px 14px 0; vertical-align: middle; }
+    .donusum td:last-child { font-weight: 800; font-size: 1.2rem; width: 38%; }
+    .donusum code { display: inline-block; background: var(--kagit); border-radius: 5px; padding: 2px 8px; margin: 2px 4px 2px 0; font-size: .82rem; }
+    .hesap { margin: 6px 0 0; }
+    .hesap div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 13px 0; border-top: 1px solid var(--cizgi); }
+    .hesap dt { color: #333b57; } .hesap dd { margin: 0 0 0 auto; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+    .hesap .sonuc { border-top: 3px solid var(--yazi); } .hesap .sonuc dt { font-weight: 800; color: var(--yazi); } .hesap .sonuc dd { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
+
+    .notlar { background: var(--kagit); }
+    .notlar .kap { padding-top: 60px; padding-bottom: 64px; }
+    .notlar .cift { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; margin-top: 26px; }
+    .notlar p { margin-top: 10px; max-width: 54ch; font-size: 1.08rem; }
+
+    .teknik { padding-top: 64px; }
+    .teknik > h2 + p { margin-top: 14px; }
+    .yollar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 36px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .yollar li { border-top: 6px solid var(--renk); padding-top: 10px; }
+    .yollar p { font-size: .98rem; color: #333b57; margin-top: 4px; }
+
+    .mimari { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 56px; margin-top: 38px; }
+    .mimari svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .mimari path { fill: none; stroke-width: 3; opacity: .75; }
+    .sutun { display: flex; flex-direction: column; }
+    .sutun h3 { min-height: 50px; line-height: 1.3; }
+    .sutun h3 small { display: block; font-weight: 400; font-size: .88rem; color: var(--soluk); }
+    .dizi { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 12px; }
+    .gecit { height: 12px; }
+    .dugum { position: relative; display: block; width: 100%; text-align: left; background: #fff; border: 2px solid var(--yazi); border-radius: 10px; padding: 8px 12px; line-height: 1.3; font-size: .93rem; }
+    button.dugum { cursor: pointer; }
+    button.dugum:hover { background: var(--kagit); }
+    .dugum b { display: block; }
+    .dugum small { color: var(--soluk); font-variant-numeric: tabular-nums; }
+    .dugum.uc { background: var(--kagit); border-color: transparent; }
+    .dugum.uc.panel { background: var(--lacivert); color: #fff; } .dugum.uc.panel small { color: #ccd2ee; }
+    .dugum .nereden { display: none; }
+    .dugum[aria-pressed=true] { background: var(--yazi); color: #fff; } .dugum[aria-pressed=true] small { color: #ccd2ee; }
+    .mimari.secili .dugum:not(.yolda) { opacity: .32; }
+    .mimari.secili path { opacity: .1; } .mimari.secili path.yolda { opacity: 1; stroke-width: 4; }
+    .ayrinti { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px 56px; background: var(--kagit); border-radius: 14px; padding: 24px 28px; margin-top: 30px; }
+    .ayrinti h3 { font-size: 1.3rem; font-weight: 800; }
+    .ayrinti p { margin-top: 8px; }
+    .ayrinti dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; margin: 0; }
+    .ayrinti dt { font-size: .88rem; color: var(--soluk); } .ayrinti dd { margin: 0; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+
+    .cizelge { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    .cizelge th { text-align: left; font-weight: 600; font-size: .92rem; color: var(--soluk); padding: 0 24px 10px 0; }
+    .cizelge td { border-top: 1px solid var(--cizgi); padding: 15px 24px 15px 0; vertical-align: top; }
+    .cizelge td:first-child { font-weight: 700; width: 25%; }
+    .cizelge td:last-child { padding-right: 0; }
+    .cizelge.karar td:first-child { width: 46%; }
+    .not { margin-top: 16px; }
+    .kodlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; margin: 24px 0 72px; padding: 0; list-style: none; }
+    .kodlar b { display: block; } .kodlar code { overflow-wrap: anywhere; }
+    #harita-ac { display: none; margin-top: 26px; }
+
+    @media (max-width: 1000px) {    /* dar ekranda katmanlar alt alta; çizgilerin yerini "nereden geliyor" satırı alır */
+      .mimari { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      #harita-ac { display: inline-flex; } .mimari:not(.acik), .mimari:not(.acik) + .ayrinti { display: none; }
+      .mimari svg, .gecit { display: none; }
+      .sutun h3 { min-height: 0; margin-bottom: 10px; } .sutun h3 small { display: inline; margin-left: 8px; }
+      .dugum .nereden { display: block; font-size: .85rem; }
+      .mimari.secili .dugum:not(.yolda) { opacity: 1; }
+    }
+    @media (max-width: 900px) {
+      .olcek dl { grid-template-columns: 1fr 1fr; }
+      .kodlar { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .notlar .cift, .yollar, .ayrinti { grid-template-columns: minmax(0, 1fr); }
+      .ayrinti { padding: 18px 18px; } .ayrinti dl { grid-template-columns: 1fr 1fr; }
+      .cizelge, .cizelge tbody, .cizelge tr, .cizelge td { display: block; width: 100% !important; }
+      .cizelge thead { display: none; }
+      .cizelge tr { border-top: 1px solid var(--cizgi); padding: 14px 0; } .cizelge td { border: 0; padding: 2px 0; }
+      .donusum td:last-child { width: 34%; font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kap bas">
+      <h1>Nasıl yapıldı?</h1>
+      <p class="giris" style="margin-top: 14px">Belediyenin yayımladığı milyonlarca satırlık kayıt, herkesin soru sorabildiği bir platforma dönüştü. Önce işin özü, gündelik dille; ardından mimari, denetimler ve kod.</p>
+      <p class="kucuk" data-kunye hidden></p>
+      <nav class="atla" aria-label="Bu sayfada"><a href="#adimlar">Dört adım</a><a href="#mimari">Mimari</a><a href="#araclar">Araçlar</a><a href="#denetimler">Denetimler</a><a href="#kararlar">Kararlar</a><a href="#kod">Kod</a></nav>
+    </div>
+    <section class="olcek"><dl class="kap" id="olcek"></dl></section>
+
+    <div class="kap hat" id="adimlar">
+      <section class="bolum">
+        <div class="ikili">
+          <div>
+            <h2>Topla: bütün kayıtlar tek yerde</h2>
+            <p>İstanbul Büyükşehir Belediyesi toplu ulaşım ve trafik kayıtlarını ay ay, ayrı dosyalar halinde yayımlıyor. Platform <span data-sayi="dosya"></span> dosyayı alıp olduğu gibi saklıyor. Bir Excel sayfası en çok 1 milyon 48 bin satır alır; buradaki kayıt onun <span data-sayi="excel"></span> katı.</p>
+            <p>Ham kopyaya bir daha dokunulmaz. Sonraki adımlardan birinde hata çıkarsa her şey bu kopyadan yeniden hesaplanır.</p>
+          </div>
+          <ul class="olcum" id="ham"></ul>
+        </div>
+      </section>
+      <section class="bolum">
+        <div class="ikili">
+          <div>
+            <h2>Temizle: tek istasyonun dört ayrı adı var</h2>
+            <p>Kayıtlar insanlar okusun diye değil, sistemler çalışsın diye tutulmuş. Sirkeci istasyonunun her turnike grubu ayrı adla geçer, bir saatin yolculuğu birkaç satıra bölünür.</p>
+            <p>Bu adımda parçalar birleşir, tekrar eden kayıtlar ayıklanır, hatlar ve istasyonlar bilinen adlarını alır. <span data-sayi="yazim"></span> ayrı yazım <span data-sayi="istasyon"></span> istasyona iner.</p>
+          </div>
+          <table class="donusum">
+            <thead><tr><th>Dosyada</th><th>Panelde</th></tr></thead>
+            <tbody>
+              <tr><td><code>SIRKECI-1</code><code>SIRKECI-2</code><code>SIRKECI-3</code><code>SIRKECI-4</code></td><td>Sirkeci</td></tr>
+              <tr><td><code>4 LEVENT 2 GUNEY</code><code>4 LEVENT KUZEY</code></td><td>4. Levent</td></tr>
+              <tr><td><code>SEYRANTEPE 1 BATI</code><code>SEYRANTEPE 2 DOGU</code><code>SEYRANTEPE 3 STAD GIRISI</code></td><td>Seyrantepe</td></tr>
+              <tr><td><code>KADIKOY-BEYKOZ</code></td><td>Kadıköy – Beykoz</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="bolum">
+        <div class="ikili">
+          <div>
+            <h2>Denetle: tek yolculuk bile kaybolmadı</h2>
+            <p>Temizlik yaparken veri kaybetmek kolaydır. Bu yüzden her hesaplamadan sonra <span data-sayi="test"></span> denetim çalışır. En önemlisi, dosyalardaki toplam ile paneldeki toplamı karşılaştırır.</p>
+            <p>Denetimlerden biri bile geçmezse yeni sayılar yayımlanmaz, panel eski haliyle kalır.</p>
+          </div>
+          <dl class="hesap" id="hesap"></dl>
+        </div>
+      </section>
+      <section class="bolum">
+        <div class="ikili">
+          <div>
+            <h2>Yayımla: herkese açık, sunucusuz</h2>
+            <p>Hesaplar önceden yapılır, sayfalar hazır sonuçları gösterir. Arkada sürekli çalışan bir sunucu olmadığı için panel hızlı açılır, yayında tutmak da ücretsizdir.</p>
+            <p>Yeni bir ay geldiğinde tablolar, denetimler, metinler ve grafikler tek komutla yeniden hesaplanır.</p>
+          </div>
+          <dl class="hesap" id="yayin"></dl>
+        </div>
+      </section>
+    </div>
+
+    <section class="notlar" id="notlar" hidden><div class="kap">
+      <h2 id="not-basligi"></h2>
+      <div class="cift" id="not-metni"></div>
+    </div></section>
+
+    <section class="serit" id="teknik"><div class="kap" style="padding-block: 48px">
+      <h2>Veri mühendisliği tarafı</h2>
+      <p class="giris" style="color: #dfe3f4; margin-top: 12px">Buradan sonrası mimariye, denetimlere ve koda bakmak isteyenler için.</p>
+    </div></section>
+
+    <div class="kap">
+      <section class="teknik" id="mimari">
+        <h2>Mimari</h2>
+        <p class="giris">Veri platforma <span data-sayi="yol"></span> yoldan giriyor ve üç katmandan geçiyor. Bronze kaydı geldiği gibi saklar, silver temizler, gold sorulara hazır hale getirir. Tablolar Apache Iceberg biçiminde; DuckDB, Spark ve dbt aynı tabloları okuyup yazıyor.</p>
+        <ul class="yollar" id="yollar"></ul>
+        <button class="dugme ikinci" id="harita-ac" type="button"></button>
+        <div class="mimari" id="harita"></div>
+        <div class="ayrinti" id="ayrinti" aria-live="polite"></div>
+      </section>
+
+      <section class="teknik" id="araclar">
+        <h2>Araçlar</h2>
+        <table class="cizelge">
+          <thead><tr><th>Araç</th><th>Bu platformda ne yapıyor</th><th>Neden seçildi</th></tr></thead>
+          <tbody>
+            <tr><td>DuckDB</td><td>Dosyaları yükler, sorguları çalıştırır, panelin dosyalarını yazar.</td><td>Bu büyüklükteki veri tek makineye sığıyor; ayrı bir veritabanı sunucusu gerekmiyor.</td></tr>
+            <tr><td>Apache Iceberg, Apache Polaris</td><td>Iceberg tabloları saklar, Polaris hangi tablonun nerede olduğunu bilir.</td><td>Üç ayrı motor aynı tabloda çalışabiliyor. Her yazma yeni bir sürüm; hatalı yüklemeden önceki hale dönülebiliyor.</td></tr>
+            <tr><td>dbt</td><td>Temizleme ve hesaplama adımları. Her tablo bir SQL dosyası.</td><td>Tabloların sırasını kendisi bulur; testler tablolarla birlikte çalışır.</td></tr>
+            <tr><td>Apache Spark</td><td id="spark-isi"></td><td>Veri büyürse aynı SQL birden çok makineye dağıtılabilir.</td></tr>
+            <tr><td>Apache Airflow</td><td>Gece akışını yürütür: indirme, denetim, temizlik, rapor, yayın.</td><td>Duran adımı yeniden dener. Yine olmazsa zinciri durdurur ve haber verir; eksik veriyle rapor kurulmaz.</td></tr>
+            <tr id="akis-araci"><td>Apache Kafka, Spark Structured Streaming</td><td>Turnike olaylarını geldikçe okur, beşer dakikalık pencerelerde sayar.</td><td>İki kez gelen olayı bir kez sayar, geç geleni bekler; iş yeniden başlarsa kaldığı yerden sürer.</td></tr>
+            <tr><td>GitHub Actions, GitHub Pages</td><td>Her değişiklikte denetimi çalıştırır, geçerse paneli yayımlar.</td><td>Denetimden geçmeyen değişiklik yayına çıkamaz.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="teknik" id="denetimler">
+        <h2>Denetimler</h2>
+        <table class="cizelge">
+          <thead><tr><th>Denetim</th><th>Neyi yakalar</th><th>Son çalışmanın sonucu</th></tr></thead>
+          <tbody id="denetim-satirlari"></tbody>
+        </table>
+        <p class="kucuk not">İki kez bulunan günler ile bozuk harfler İBB'nin dosyalarından gelmiyor: denetimleri sınamak için çalışma kopyasına bilerek eklendi.</p>
+      </section>
+
+      <section class="teknik" id="kararlar">
+        <h2>Veride görülen, verilen karar</h2>
+        <table class="cizelge karar">
+          <thead><tr><th>Veride görülen</th><th>Karar</th></tr></thead>
+          <tbody>
+            <tr><td>2024'ün 23 gününde hiç trafik ölçümü yok, beş gün de neredeyse boş.</td><td>Trafikte ortalama yerine ortanca değer kullanıldı. Böyle günler sonucu kaydırmaz.</td></tr>
+            <tr><td>Otobüs yolculuklarının yüzde 53'ünde ilçe Bakırköy yazıyor.</td><td>Otobüsler ilçelere göre karşılaştırılmadı. Yanlış bir harita göstermektense hiç göstermemek daha doğru.</td></tr>
+            <tr><td>Ramazan, yarıyıl tatili ve resmi tatiller alışılmış günlere benzemiyor.</td><td>Saat saat yolculuk ortalamalarına katılmadılar. Ramazan'ın etkisi ayrı bir grafikte.</td></tr>
+            <tr><td>Köprü ölçümleri köprünün üstünden değil, bir kilometre çevresindeki 26 noktadan geliyor.</td><td>Köprü hızı, köprünün çevresindeki trafiğin hızı diye okunmalı.</td></tr>
+            <tr><td>Trafik dosyalarında tekrar eden ya da boş kayıt çıkmadı.</td><td>Trafikte silver katmanı atlandı; gold tabloları doğrudan bronze'dan kurulur.</td></tr>
+            <tr><td>Bütün kayıtlar 2024'e ait.</td><td>Panel alışılmış düzeni gösterir, bugünün trafiğini göstermez.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="teknik" id="kod">
+        <h2>Kod</h2>
+        <ul class="kodlar" id="kodlar"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

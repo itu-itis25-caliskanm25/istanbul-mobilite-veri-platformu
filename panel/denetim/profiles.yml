@@ -1,0 +1,12 @@
+# Denetim ortamının dbt bağlantısı. Gerçek tablolara bağlanmaz: örnek verinin yüklendiği geçici DuckDB dosyasını
+# lake adıyla açar. Bu dosyada gizli bilgi yoktur, o yüzden depoda durabilir.
+lab:
+  target: denetim
+  outputs:
+    denetim:
+      type: duckdb
+      path: ":memory:"
+      threads: 1
+      attach:
+        - path: "{{ env_var('DENETIM_DB') }}"
+          alias: lake

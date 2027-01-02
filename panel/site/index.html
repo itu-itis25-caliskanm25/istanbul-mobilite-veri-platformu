@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İstanbul Mobilite Veri Platformu</title>
+  <meta name="description" content="İstanbul'da toplu ulaşım ve trafik hangi gün, hangi saatte ne kadar yoğun? İBB'nin açık verisiyle hattınızın ve köprünüzün sakin saatlerini bulun.">
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="chart.umd.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="harita.js" defer></script>
+  <script src="anasayfa.js" defer></script>
+  <script src="bulgum.js" defer></script>
+  <style>
+    .acilis { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px 52px; align-items: center; padding-top: 52px; padding-bottom: 44px; }
+    .acilis .giris { margin-top: 18px; }
+    .acilis label { display: block; font-weight: 700; margin: 28px 0 8px; }
+    .acilis .oneri { margin-top: 12px; }
+    [data-kunye] { margin-top: 22px; }
+    .olcek { border-block: 1px solid var(--cizgi); }
+    .olcek dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 32px; margin: 0 auto; padding-block: 24px; }
+    .olcek dt { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+    .olcek dd { margin: 2px 0 0; color: var(--soluk); font-size: .97rem; line-height: 1.4; }
+    .kopru-satir { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 4px 20px; align-items: center; margin-top: 14px; }
+    .kopru-satir b { display: block; line-height: 1.25; }
+    .saatler { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; }
+    .saatler span { height: 38px; border-radius: 4px; }
+    .saatler.eksen span { height: auto; font-size: .82rem; color: var(--soluk); white-space: nowrap; }
+    .siralama { list-style: none; margin: 0; padding: 0; }
+    .siralama a { display: grid; grid-template-columns: 118px minmax(0, 1fr) 92px; gap: 14px; align-items: center; padding: 7px 0; color: var(--yazi); text-decoration: none; }
+    .siralama .cubuk { height: 26px; border-radius: 0 6px 6px 0; background: var(--rayli); }
+    .siralama .cubuk.karayolu { background: var(--karayolu); }
+    .siralama a:hover .cubuk { filter: brightness(.88); }
+    .siralama b { text-align: right; font-variant-numeric: tabular-nums; }
+    .kod { justify-self: start; }
+    @media (max-width: 900px) {
+      .acilis { grid-template-columns: minmax(0, 1fr); padding-top: 30px; }
+      .olcek dl { grid-template-columns: 1fr 1fr; }
+      .kopru-satir { grid-template-columns: minmax(0, 1fr); }
+      .saatler { gap: 1px; } .saatler span { height: 30px; border-radius: 2px; }
+      .siralama a { grid-template-columns: 96px minmax(0, 1fr) 74px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="kap acilis">
+      <div>
+        <h1>İstanbul ne zaman, nerede yoğun?</h1>
+        <p class="giris">Bu platform, İstanbul Büyükşehir Belediyesi'nin açık verisini işleyip şehrin toplu ulaşımını ve trafiğini saat saat gösteriyor. Hattınızı seçin, ne zaman kalabalık, ne zaman sakin olduğunu görün.</p>
+        <label for="hat-ara">Hangi hattı merak ediyorsunuz?</label>
+        <div id="hat-ara"></div>
+        <div class="oneri" id="oneri"></div>
+        <p class="kucuk" data-kunye hidden></p>
+      </div>
+      <div id="harita"></div>
+    </section>
+
+    <section class="olcek"><dl class="kap" id="olcek"></dl></section>
+
+    <div class="kap hat">
+      <section class="bolum" id="bulgum" hidden></section>
+
+      <section class="bolum">
+        <div class="ikili">
+          <div>
+            <h2>Hafta içi şehir iki kez doluyor, hafta sonu bir kez</h2>
+            <p id="gun-metni"></p>
+            <p class="kucuk">Olağan gün: resmi tatil, yarıyıl tatili ve Ramazan dışında kalan gün.</p>
+          </div>
+          <div class="grafik"><canvas id="gun-grafigi" role="img" aria-label="Saat saat yolculuk: hafta içi, cumartesi ve pazar"></canvas></div>
+        </div>
+      </section>
+
+      <section class="bolum">
+        <div class="ikili">
+          <div>
+            <h2>Ramazan'da iftar saati toplu ulaşımı yarıya indiriyor</h2>
+            <p id="ramazan-metni"></p>
+            <p class="kucuk">Hafta içi günlerin ortalaması. Önceki üç hafta: 19 Şubat - 8 Mart. Ramazan: 11 - 29 Mart 2024.</p>
+          </div>
+          <div class="grafik"><canvas id="ramazan-grafigi" role="img" aria-label="Saat saat yolculuk: Ramazan'dan önce ve Ramazan'da"></canvas></div>
+        </div>
+      </section>
+
+      <section class="bolum">
+        <h2>Köprüler akşamüstü yavaşlıyor, biri hariç</h2>
+        <p class="giris" style="margin-top: 14px">Her satır bir köprü, her kutu bir saat. Koyu kutular o köprünün yavaş saatleri. Yavuz Sultan Selim Köprüsü'nde tablo ters: gündüz de hızlı akıyor, en düşük hız gece ölçülüyor.</p>
+        <div id="kopruler" style="margin-top: 22px"></div>
+        <p style="margin-top: 22px"><a href="kesfet.html#kopru">Köprünüzü seçip ayrıntısına bakın</a></p>
+      </section>
+
+      <section class="bolum">
+        <div class="ikili">
+          <div>
+            <h2 id="hat-basligi">En kalabalık hat: metrobüs</h2>
+            <p id="hat-metni"></p>
+            <p><a href="kesfet.html">Bütün hatlarda arayın</a></p>
+          </div>
+          <ol class="siralama" id="siralama"></ol>
+        </div>
+      </section>
+    </div>
+
+    <section class="serit">
+      <div class="kap">
+        <h2>Ham dosyadan bu sayfaya</h2>
+        <p class="giris" style="color: #dfe3f4; margin-top: 14px">Belediyenin yayımladığı dosyalar milyonlarca satırlık ham kayıtlar. Onları bu sayfaya getiren dört adım:</p>
+        <ol class="adimlar">
+          <li><h3>Topla</h3><p>Üç aylık toplu ulaşım ve on iki aylık trafik dosyası alınıyor, geldiği haliyle saklanıyor.</p><small>DuckDB, Apache Iceberg</small></li>
+          <li><h3>Temizle</h3><p>Parçalara bölünmüş kayıtlar birleştiriliyor, tekrar edenler ayıklanıyor, hatlar ve istasyonlar bilinen adlarını alıyor.</p><small>dbt, Apache Spark</small></li>
+          <li><h3>Denetle</h3><p>Hiçbir yolculuğun kaybolmadığı her seferinde sınanıyor. Sayı tutmazsa panel güncellenmiyor.</p><small>dbt testleri, GitHub Actions</small></li>
+          <li><h3>Yayımla</h3><p>Sonuç, herkesin arayabileceği ve indirebileceği bu panele dönüşüyor.</p><small>Apache Airflow, GitHub Pages</small></li>
+        </ol>
+        <a class="dugme" style="background: #fff; color: #10162e" href="nasil.html">Mimari, testler ve kod</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

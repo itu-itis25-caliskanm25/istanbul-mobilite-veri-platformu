@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keşfet | İstanbul Mobilite Veri Platformu</title>
+  <meta name="description" content="Hattınızı, köprünüzü ya da haritada bir noktayı seçin; saat saat ne kadar yoğun olduğunu görün.">
+  <link rel="icon" href="simge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="chart.umd.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="harita.js" defer></script>
+  <script src="kesfet.js" defer></script>
+  <style>
+    .bas { padding-top: 40px; }
+    .bas .secenekler { margin-top: 20px; }
+    .bas .secenekler button { font-size: 1.06rem; padding: 10px 22px; }
+    #gorunum { padding-top: 30px; padding-bottom: 72px; min-height: 60vh; }
+    .hat-ustu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 18px 48px; align-items: start; }
+    .hat-ustu h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .hat-ustu .kod { font-size: 1.15rem; padding: 6px 14px; border-radius: 9px; letter-spacing: 0; }
+    .cevap { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; margin-top: 16px; max-width: 46ch; font-weight: 500; }
+    .cevap b { font-weight: 800; }
+    .panel-alani { border-top: 1px solid var(--cizgi); margin-top: 34px; padding-top: 28px; }
+    .panel-alani > h3, .yan-yana h3 { font-size: 1.3rem; font-weight: 800; }
+    .yan-yana { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 56px; }
+    .yan-yana.esit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ust-satir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .istasyonlar { list-style: none; margin: 14px 0 0; padding: 0; max-height: 356px; overflow-y: auto; }
+    .istasyonlar button { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 66px; gap: 12px; align-items: center; width: 100%; border: 0; background: none; border-radius: 8px;
+                          padding: 6px 8px; text-align: left; cursor: pointer; line-height: 1.25; }
+    .istasyonlar button:hover { background: var(--kagit); }
+    .istasyonlar button[aria-pressed=true] { background: var(--lacivert); color: #fff; }
+    .istasyonlar i { height: 14px; border-radius: 0 4px 4px 0; background: var(--rayli); }
+    .istasyonlar button[aria-pressed=true] i { background: #8fb4f5; }
+    .istasyonlar span:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .kopru-secimi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .kopru-secimi button { border: 2px solid var(--cizgi); background: #fff; border-radius: 12px; padding: 14px 16px; text-align: left; font-weight: 700; cursor: pointer; line-height: 1.25; }
+    .kopru-secimi button:hover { border-color: #a9a596; }
+    .kopru-secimi button[aria-pressed=true] { border-color: var(--lacivert); background: var(--lacivert); color: #fff; }
+    .kopru-secimi small { display: block; font-weight: 500; opacity: .8; margin-top: 4px; }
+    .harita-ustu { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 18px; }
+    .harita-yan { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px 44px; align-items: start; }
+    @media (max-width: 900px) {
+      .hat-ustu, .yan-yana, .yan-yana.esit, .harita-yan { grid-template-columns: minmax(0, 1fr); }
+      .hat-ustu > :last-child { order: -1; }
+      .kopru-secimi { grid-template-columns: 1fr 1fr; }
+      .bas .secenekler button { padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kap bas">
+      <h1>Keşfet</h1>
+      <p class="giris" style="margin-top: 12px">Merak ettiğiniz hattı, köprüyü ya da haritadaki bir noktayı seçin.</p>
+      <div class="secenekler" id="sekmeler">
+        <button data-sekme="hat">Hatlar</button><button data-sekme="kopru">Köprüler</button><button data-sekme="harita">Trafik haritası</button>
+      </div>
+    </div>
+    <div class="kap" id="gorunum"></div>
+  </main>
+</body>
+</html>

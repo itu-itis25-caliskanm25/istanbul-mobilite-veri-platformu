@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: lake
+    schema: bronze
+    tables:
+      - name: toplu_ulasim_mart   # Mart 2024'ün toplu ulaşım dosyası, geldiği gibi
+      - name: trafik              # 2024'ün on iki ayının trafik ölçümleri, geldiği gibi
+  - name: silver
+    database: lake
+    schema: silver
+    tables:
+      - name: toplu_ulasim        # Ocak ve Şubat 2024, temiz

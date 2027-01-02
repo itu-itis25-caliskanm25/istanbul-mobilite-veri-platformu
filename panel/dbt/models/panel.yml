@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: gecisler
+    description: "Üç ayın temiz geçişleri: gün, saat, hat ve istasyon."
+    columns:
+      - name: gun
+        data_tests: [not_null]
+      - name: hat
+        data_tests: [not_null]
+  - name: hat_saatlik
+    description: "Her hattın her günü ve her saatindeki yolculuk sayısı."
+    columns:
+      - name: hat
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('hatlar'), field: hat}
+      - name: gun
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('gunler'), field: gun}
+      - name: saat
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], quote: false}
+  - name: hatlar
+    description: "Hatların okunur adı, güzergahı ve türü."
+    columns:
+      - name: hat
+        data_tests: [unique, not_null]
+      - name: tur
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Raylı sistem', 'Otobüs ve metrobüs', 'Deniz']}
+  - name: istasyon_saatlik
+    description: "Raylı sistem istasyonlarının saatlik yolculuğu."
+    columns:
+      - name: istasyon
+        data_tests: [not_null]
+  - name: gunler
+    description: "2024 takvimi: gün türü, özel günler ve resmi tatiller."
+    columns:
+      - name: gun
+        data_tests: [unique, not_null]
+  - name: trafik_noktalari
+    description: "2.463 noktanın saat saat medyan araç sayısı ve hızı."
+    columns:
+      - name: arac
+        data_tests: [not_null]
